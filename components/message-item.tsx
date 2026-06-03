@@ -14,13 +14,13 @@ export default function MessageItem({ message }: MessageItemProps) {
 
   return (
     <div
-      className={`flex ${
+      className={`flex w-full ${
         message.role === 'user' ? 'justify-start' : 'justify-end'
       }`}
     >
-      <div className="flex flex-col gap-1">
+      <div className="flex max-w-[85%] flex-col gap-1">
         <div
-          className={`max-w-[70%] rounded-2xl px-6 py-3 ${
+          className={`w-fit rounded-2xl px-6 py-3 ${
             message.role === 'user'
               ? 'bg-white text-gray-900'
               : 'bg-[#6b5ce7] text-white'

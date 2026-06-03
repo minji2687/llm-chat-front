@@ -18,7 +18,7 @@ export default function ChatInput({
   };
 
   return (
-    <div className="p-6">
+    <div className="pb-6">
       <form onSubmit={handleSubmit} className="relative">
         <input
           type="text"

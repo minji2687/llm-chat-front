@@ -59,19 +59,21 @@ export default function ChatInterface() {
 
   return (
     <div className="flex flex-col h-full bg-[#2b2b2b]">
-      {/* 헤더 */}
-      <div className="py-12 text-center">
-        <h1 className="text-5xl font-bold text-white">Your Own Chatbot</h1>
+      <div className="flex flex-col flex-1 w-full max-w-3xl mx-auto px-6">
+        {/* 헤더 */}
+        <div className="py-12 text-center">
+          <h1 className="text-5xl font-bold text-white">Your Own Chatbot</h1>
+        </div>
+
+        <MessageList messages={messages} isLoading={mutation.isPending} />
+
+        <ChatInput
+          value={input}
+          onChange={setInput}
+          onSubmit={handleSubmit}
+          disabled={mutation.isPending}
+        />
       </div>
-
-      <MessageList messages={messages} isLoading={mutation.isPending} />
-
-      <ChatInput
-        value={input}
-        onChange={setInput}
-        onSubmit={handleSubmit}
-        disabled={mutation.isPending}
-      />
     </div>
   );
 }

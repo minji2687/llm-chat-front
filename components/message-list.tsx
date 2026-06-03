@@ -8,7 +8,7 @@ interface MessageListProps {
 
 export default function MessageList({ messages, isLoading }: MessageListProps) {
   return (
-    <div className="flex-1 overflow-y-auto px-6 pb-6 space-y-4">
+    <div className="flex-1 overflow-y-auto pb-6 space-y-4">
       {messages.length === 0 ? (
         <div className="flex items-center justify-center h-full">
           <p className="text-gray-400 text-lg">대화를 시작해보세요</p>
