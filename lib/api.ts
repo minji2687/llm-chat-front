@@ -9,8 +9,8 @@ export const api = axios.create({
 });
 
 export const chatApi = {
-  sendMessage: async (prompt: string) => {
-    const response = await api.post('/openai/chat', { prompt });
+  sendMessage: async (prompt: string, sessionId: string) => {
+    const response = await api.post('/openai/chat', { prompt, sessionId });
     return response.data;
   },
 };

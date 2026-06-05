@@ -10,9 +10,10 @@ import ChatInput from './chat-input';
 export default function ChatInterface() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
+  const [sessionId] = useState(() => new Date().toISOString());
 
   const mutation = useMutation({
-    mutationFn: (prompt: string) => chatApi.sendMessage(prompt),
+    mutationFn: (prompt: string) => chatApi.sendMessage(prompt, sessionId),
     onSuccess: (data: ChatResponse, variables) => {
       const userMessage: Message = {
         id: Date.now().toString(),

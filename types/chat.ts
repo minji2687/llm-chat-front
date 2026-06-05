@@ -1,5 +1,6 @@
 export interface ChatRequest {
   prompt: string;
+  sessionId: string;
 }
 
 export interface ChatResponse {
